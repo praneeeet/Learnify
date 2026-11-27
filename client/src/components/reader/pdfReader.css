@@ -1,0 +1,63 @@
+/* Minimal pdf.js text layer styles (adapted from pdfjs-dist/web/pdf_viewer.css) so PDF text is selectable. */
+.so-pdf-page {
+  --user-unit: 1;
+  --total-scale-factor: calc(var(--scale-factor) * var(--user-unit));
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  position: relative;
+  direction: ltr;
+  background: #fff;
+}
+.so-pdf-page canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.so-pdf-page .textLayer {
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 1;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.so-pdf-page .textLayer span,
+.so-pdf-page .textLayer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+.so-pdf-page .textLayer > :not(.markedContent),
+.so-pdf-page .textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.so-pdf-page .textLayer .markedContent { display: contents; }
+.so-pdf-page .textLayer span[role="img"] { user-select: none; cursor: default; }
+.so-pdf-page .textLayer ::selection { background: rgba(53, 85, 245, 0.3); color: transparent; }
+.so-pdf-page .textLayer br::selection { background: transparent; }
+.so-pdf-page .textLayer span.so-mark-highlight { background: rgba(250, 204, 21, 0.38); border-radius: 2px; }
+.so-pdf-page .textLayer span.so-mark-passage { background: rgba(53, 85, 245, 0.22); border-radius: 2px; box-shadow: 0 0 0 1px rgba(53, 85, 245, 0.35); }
+.so-pdf-page .textLayer[data-main-rotation="90"] { transform: rotate(90deg) translateY(-100%); }
+.so-pdf-page .textLayer[data-main-rotation="180"] { transform: rotate(180deg) translate(-100%, -100%); }
+.so-pdf-page .textLayer[data-main-rotation="270"] { transform: rotate(270deg) translateX(-100%); }

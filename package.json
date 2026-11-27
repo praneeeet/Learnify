@@ -1,0 +1,45 @@
+{
+  "name": "studyos",
+  "version": "2.0.0",
+  "description": "StudyOS - AI study companion: organise, plan, learn from your own materials, practise and find learning gaps",
+  "main": "server/server.js",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm install && npm install --prefix client",
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch-path=server server/server.js",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "node server/server.js",
+    "db:migrate": "node server/db/migrate.js",
+    "db:seed": "node server/db/seed.js",
+    "init:db": "node server/db/migrate.js --create-db && node server/db/seed.js",
+    "test": "vitest run",
+    "rag:eval": "node server/eval/ragEval.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.0.0",
+    "@mozilla/readability": "^0.6.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsdom": "^29.1.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.1"
+  }
+}

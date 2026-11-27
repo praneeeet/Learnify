@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Build output
+client/dist/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# User uploads (personal files never go in git)
+uploads/*
+!uploads/.gitkeep
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Test / coverage output
+coverage/
+.vitest-cache/
+
+# Generated pdf.js assets
+client/public/pdfjs/

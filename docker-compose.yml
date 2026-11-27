@@ -1,0 +1,42 @@
+# docker compose up --build    → app on http://localhost:5000, PostgreSQL with pgvector on localhost:5433
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: studyos
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-studyos_local}
+      POSTGRES_DB: studyos_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studyos -d studyos_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: studyos
+      DB_PASSWORD: ${DB_PASSWORD:-studyos_local}
+      DB_NAME: studyos_db
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (48+ random characters) in your shell or a .env file}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5000}
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  pgdata:
+  uploads:
